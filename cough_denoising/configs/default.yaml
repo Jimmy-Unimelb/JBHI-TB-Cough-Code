@@ -1,0 +1,45 @@
+sample_rate: 16000
+n_fft: 256
+win_length: 256
+hop_length: 64
+window: hann
+center: true
+
+cough_labels:
+  - cough
+
+snr_train:
+  - 0
+  - 5
+  - 10
+  - 15
+  - 20
+
+snr_test:
+  - 20
+  - 10
+  - 0
+
+seed: 76
+train_val_split:
+  val_fraction: 0.2
+
+fnn:
+  context_frames: 8
+  hidden_dim: 1024
+  dropout: 0.1
+  batch_size: 512
+  epochs: 30
+  lr: 0.001
+
+unet:
+  patch_frames: 128
+  patch_stride: 64
+  channels:
+    - 16
+    - 32
+    - 64
+    - 128
+  batch_size: 8
+  epochs: 30
+  lr: 0.0003
